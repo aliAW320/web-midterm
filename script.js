@@ -268,6 +268,11 @@ async function loadWeather(city) {
   try {
     data = await fetchForecast(city);
   } catch (error) {
+
+    if (cached){
+      displayWeather(city , cached , 'stale')
+      showMessage('اتصال ناموفق اما داده قدیمی موجود است' , 'warning')
+    }
     showMessage('دریافت وضعیت هوا ناموفق بود. اتصال اینترنت را بررسی کنید.', 'error');
     return;
   }
@@ -319,6 +324,7 @@ async function handleSearch(event) {
     }
   } catch (error) {
     showMessage('جستجوی شهر ناموفق بود. اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.', 'error');
+    
   } finally {
     setBusy(false);
   }
