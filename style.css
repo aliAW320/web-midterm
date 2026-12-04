@@ -1,0 +1,145 @@
+/* رنگ‌های اصلی، فونت و تنظیمات عمومی صفحه */
+:root {
+  color-scheme: light;
+  --blue: #1068b5;
+  --line: #dce5eb;
+  --surface: #ffffff;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: #edf3f7;
+  color: var(--blue);
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .58; }
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid #ca861d;
+  outline-offset: 3px;
+}
+h1, h2, h3, p, dl, dd { margin: 0; }
+h2 { font-size: 1.12rem; }
+
+/* عرض محتوا و سربرگ صفحه */
+.container { width: min(1120px, calc(100% - 32px)); margin: 40px auto 0; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.eyebrow { color: var(--blue); font-size: .82rem; font-weight: bold; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.5; }
+.subtitle { color: var(--blue); font-size: .9rem; }
+.unit-button, .history-button {
+  background: var(--surface);
+  color: var(--blue);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 14px;
+}
+.unit-button { white-space: nowrap; }
+.unit-button:hover, .history-button:hover { background: #e6f1f5; }
+
+/* فرم جستجو، کادر ورودی و دکمه ارسال */
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+.search-panel h2 { margin-bottom: 10px; }
+label { display: block; color: var(--blue); font-size: .85rem; margin-bottom: 6px; }
+.search-row { display: flex; gap: 10px; }
+#city-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #b9c9d4;
+  border-radius: 9px;
+  background: #f9fbfc;
+  color: var(--blue);
+  padding: 10px 14px;
+}
+.primary-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 24px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+}
+.primary-button:hover:not(:disabled) { background: #104c60; }
+
+/* تاریخچه، پیام‌های درون صفحه و نتایج انتخاب شهر */
+.history-panel { margin-top: 16px; }
+.history-panel p { color: var(--blue); font-size: .82rem; margin-bottom: 6px; }
+.history-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.history-button { font-size: .82rem; padding: 5px 11px; overflow-wrap: anywhere; max-width: 100%; }
+.message { margin-top: 14px; padding: 10px 13px; border-radius: 8px; background: #eaf3f8; color: #204e67; }
+.message.error { background: #fff0ef; color: #982f28; }
+.message.warning { background: #fff4dc; color: #784b0e; }
+.results-panel { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.results-panel h3 { font-size: .94rem; }
+.results-list { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 7px; }
+.result-button { text-align: start; width: 100%; padding: 10px 12px; color: var(--blue); background: #f7fafb; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+.result-button:hover:not(:disabled) { background: #e6f1f5; border-color: var(--blue); }
+
+/* کارت اصلی: رنگ روز پیش‌فرض است و کلاس night رنگ شب را اعمال می‌کند. */
+.current-card {
+  color: white;
+  background: linear-gradient(125deg, #195d7d, #287f9b);
+  border-radius: 20px;
+  padding: 25px 28px;
+  box-shadow: 0 8px 22px #19304417;
+}
+.current-card.night { background: linear-gradient(125deg, #17253f, #3e4b74); }
+.current-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.current-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.current-heading h2 { font-size: clamp(1.2rem, 3vw, 1.7rem); }
+.current-label { color: #e0f0f7; font-size: .85rem; }
+.source-label { color: #edf5fa; font-size: .8rem; margin-top: 6px; }
+.current-icon { font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.3; flex-shrblue: 0; }
+.current-main { margin: 12px 0 20px; }
+.temperature { display: inline-block; font-size: clamp(2.7rem, 8vw, 4.5rem); line-height: 1.3; direction: ltr; unicode-bidi: isolate; }
+.description { font-size: 1.05rem; }
+
+/* شاخص‌های دمای احساسی، رطوبت و باد در کارت اصلی */
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.metrics > div { padding: 12px 14px; background: #ffffff17; border: 1px solid #ffffff35; border-radius: 11px; min-width: 0; }
+.metrics dt { color: #eef6fa; font-size: .83rem; }
+#feels-like { direction: ltr; unicode-bidi: isolate; text-align: right; }
+.metrics dd { font-weight: bold; font-size: 1.02rem; overflow-wrap: anywhere; }
+
+/* کارت‌های پیش‌بینی: هفت ستون در عرض‌های بزرگ */
+.forecast-section { margin-top: 25px; }
+.forecast-section h2 { margin-bottom: 12px; }
+.forecast-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.day-card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; text-align: center; min-width: 0; padding: 14px 8px; }
+.day-card:first-child { border-color: #5599af; }
+.day-card h3 { font-size: .93rem; }
+.day-icon { font-size: 2rem; line-height: 1.7; display: block; }
+.day-description { color: var(--blue); font-size: .77rem; }
+.day-temps { margin-top: 8px; display: grid; gap: 2px; font-size: .8rem; }
+.day-temps strong { color: #94412b; display: inline-block; direction: ltr; unicode-bidi: isolate; }
+.day-temps .low { color: #235d85; }
+.rain { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--blue); }
+footer { color: var(--blue); text-align: center; font-size: .8rem; padding: 24px 0; }
+footer a { color: var(--blue); }
+
+/* در تبلت تعداد ستون‌ها کمتر می‌شود تا متن فشرده نشود. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .forecast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* زیر ۶۰۰ پیکسل کارت‌ها تک‌ستونه و بدون اسکرول افقی هستند. */
+@media (max-width: 599.98px) {
+  .container { width: calc(100% - 24px); margin-top: 20px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .search-panel, .current-card { padding: 16px; }
+  .primary-button { padding-inline: 13px; }
+  .metrics { grid-template-columns: 1fr; }
+  .forecast-grid { grid-template-columns: 1fr; }
+  .day-card { padding: 16px; }
+  .day-temps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
